@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.gstatic.com; style-src 'unsafe-inline'; connect-src https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://*.firebaseapp.com; img-src data:">
 <title>MX Master 3S · Mouse studio</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#192f2c;font:15px/1.5 system-ui,sans-serif;accent-color:#087965}main{max-width:990px;margin:auto;padding:32px 22px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:22px}b,summary{font-weight:620}small,.k{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(32px,5vw,52px);line-height:1.12;letter-spacing:-.05em;margin:10px 0 18px}h2{font-size:19px;letter-spacing:-.025em;margin:0 0 15px}p{font-size:14px;color:#536962;margin:6px 0 14px}button,select,.file{font:600 14px system-ui;color:inherit;border:1px solid #cdd9d4;border-radius:10px;background:white;padding:11px 15px;cursor:pointer}button:hover:enabled,.file:hover{border-color:#087965}button:disabled,fieldset:disabled{opacity:.52;cursor:default}.primary{background:#096c59;color:white;border-color:transparent}.hero{position:relative;overflow:hidden;padding:28px;background:#123d38;color:white;border-radius:22px;isolation:isolate}.hero button{background:#c4f690;color:#163e31;border:0}.hero .secondary{background:#29544f;color:white}svg{position:absolute;right:8%;top:-8%;height:120%;z-index:-1}.hero small{color:#c4f690}.hero nav,nav{justify-content:flex-start;gap:8px}#status{padding:14px 4px;overflow-wrap:anywhere}.error{color:#a43817}section,details{background:white;border:1px solid #dee6df;border-radius:18px;padding:23px;min-width:0}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.stack{display:grid;gap:16px;align-content:start}fieldset{padding:0;margin:0;border:0;min-width:0}input[type=range]{width:100%;margin:18px 0 4px}output{font-weight:650;color:#087965;font-variant-numeric:tabular-nums}.switch{appearance:none;width:42px;height:24px;border-radius:15px;background:#ced7d2;cursor:pointer;margin:0}.switch:before{content:'';display:block;width:18px;height:18px;border-radius:50%;background:white;margin:3px}.switch:checked{background:#087965}.switch:checked:before{transform:translateX(18px)}hr{border:0;border-top:1px solid #e7ece8;margin:18px 0}select{width:100%;margin-bottom:12px}summary{cursor:pointer}details{margin-top:16px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:290px;overflow:auto}#profile{background:#e6f0e3}#profile nav button{flex:auto}#saved{overflow-wrap:anywhere}a{color:#096c59}.downloads{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}.downloads a{flex:1 1 220px;text-align:center;text-decoration:none;font-weight:650;border:1px solid #cdd9d4;border-radius:12px;background:white;padding:14px 16px}.downloads a:hover{border-color:#087965}.downloads small{display:block;color:#536962;font-weight:500;letter-spacing:0;text-transform:none;font-family:system-ui;margin-top:2px}input:disabled{cursor:default}label{cursor:pointer}#battery{font-variant-numeric:tabular-nums}
@@ -8,7 +8,7 @@
 .perSetting{margin:6px 0 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.perSetting button{padding:8px 12px;font-size:13px}.perSetting span{font-size:13px;color:#096c59}.perSetting .error{color:#a43817}select{margin-bottom:4px}
 </style>
 <main>
-<header><b>◉ &nbsp; Mouse studio</b><small>WebHID &nbsp; / &nbsp; Local only</small></header>
+<header><b>◉ &nbsp; Mouse studio</b><small>WebHID &nbsp; / &nbsp; Local or your cloud</small></header>
 <div class="hero">
 <svg viewBox="0 0 280 270" fill="none" stroke="#a9d7c8" stroke-width="1.6" aria-hidden="true">
 <g transform="rotate(22 141 135)">
@@ -51,6 +51,19 @@
 <nav><button id="save" class="primary" disabled>Save &amp; apply all</button><button id="apply" disabled>Apply saved profile</button></nav><hr>
 <label class="row">Restore on connection<input class="switch" type="checkbox" id="auto" checked></label>
 <p>Applies this profile to a verified MX Master 3S on page load or a WebHID connection. Turn off to measure resets.</p>
+<hr><label class="row">Cloud backup (your Firestore)<input class="switch" type="checkbox" id="cloudToggle"></label>
+<p id="cloudInfo">Off: profile stays in this browser only. On: syncs to a Firestore project <b>you</b> own — nobody else's. Paste your Firebase web config below, then sign in with Google.</p>
+<div id="cloudBox" hidden>
+<textarea id="fbConfig" rows="4" style="width:100%;font:12px ui-monospace,monospace;border:1px solid #cdd9d4;border-radius:10px;padding:10px" placeholder='{"apiKey":"…","authDomain":"your-project.firebaseapp.com","projectId":"your-project","appId":"…"}'></textarea>
+<nav><button id="cloudSave">Save config</button><button id="cloudSignIn" class="primary">Sign in with Google</button><button id="cloudSignOut" hidden>Sign out</button></nav>
+<p id="cloudStatus" role="status"></p>
+<details><summary>Set up your own Firestore (5 min, free)</summary>
+<p>1. console.firebase.google.com → Add project (Spark/free plan is enough).<br>
+2. Build → Authentication → Get started → enable <b>Google</b> sign-in. Add this site's domain under Settings → Authorized domains.<br>
+3. Build → Firestore Database → Create database (production mode).<br>
+4. Firestore → Rules → paste:<br><code>rules_version='2';service cloud.firestore{match/databases/{db}/documents{match/users/{uid}{allow read,write:if request.auth!=null&amp;&amp;request.auth.uid==uid;}}}</code><br>
+5. Project settings → Your apps → Web app → copy the <code>firebaseConfig</code> object and paste it above. It is safe to share; rules protect your data.</p></details>
+</div>
 <nav><button id="export" disabled>Export</button><button id="import">Import</button><input hidden type="file" id="file" accept=".json"></nav>
 <p>One profile per browser and origin. Import replaces the saved profile. Use Apply to send it now.</p>
 </section>
@@ -461,6 +474,63 @@ $('swap').onclick=()=>{
  status('Back and Forward swapped in the preview. Save each button or use Save & apply all.')
 }
 for(const id of ['backAction','forwardAction','restAction','mode','threshold','vertical','horizontal'])$(id).oninput=()=>{draw();$('status').textContent='Unsaved changes · use the setting’s own button or Save & apply all.';$('status').className=''}
+
+// --- Cloud backup (bring your own Firestore) ---
+let fb=null,fbUser=null
+const cloudOn=()=>$('cloudToggle').checked
+function cloudStatus(s,err=false){$('cloudStatus').textContent=s;$('cloudStatus').className=err?'error':''}
+async function fbInit(){
+ const raw=localStorage.getItem(storageKey+'.fbconfig');check(raw,'Paste and save your Firebase config first.')
+ const cfg=JSON.parse(raw);check(cfg.apiKey&&cfg.projectId&&cfg.authDomain,'Config needs apiKey, authDomain and projectId.')
+ if(fb&&fb.cfg.projectId===cfg.projectId)return fb
+ const [appM,authM,fsM]=await Promise.all([
+  import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js'),
+  import('https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js'),
+  import('https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js')])
+ const app=appM.initializeApp(cfg,'mx-'+cfg.projectId)
+ fb={cfg,auth:authM.getAuth(app),db:fsM.getFirestore(app),authM,fsM}
+ fb.authM.onAuthStateChanged(fb.auth,u=>{fbUser=u;$('cloudSignIn').hidden=!!u;$('cloudSignOut').hidden=!u;
+  cloudStatus(u?('Signed in as '+(u.email||u.uid)+' · project '+cfg.projectId):'Not signed in.')
+  if(u&&cloudOn())cloudPull()})
+ return fb
+}
+async function cloudPull(){
+ try{const{db,fsM}=await fbInit();check(fbUser,'Sign in first.')
+  const snap=await fsM.getDoc(fsM.doc(db,'users',fbUser.uid))
+  if(snap.exists()&&snap.data().profile){const p=validate(snap.data().profile)
+   localStorage.setItem(storageKey,JSON.stringify(p));profile=p;draw()
+   cloudStatus('Cloud profile loaded ('+(snap.data().updatedAt||'saved earlier')+'). Apply to send it to the mouse.')}
+  else if(profile){await cloudPush();cloudStatus('No cloud profile yet — uploaded your local one.')}
+  else cloudStatus('No cloud profile yet. Save a configuration and it will upload.')
+ }catch(e){cloudStatus('Cloud load failed: '+e.message,true)}
+}
+async function cloudPush(){
+ if(!cloudOn()||!profile)return
+ try{const{db,fsM}=await fbInit();if(!fbUser){cloudStatus('Sign in to upload your profile.',true);return}
+  await fsM.setDoc(fsM.doc(db,'users',fbUser.uid),{profile,updatedAt:new Date().toISOString()})
+  cloudStatus('Backed up to your Firestore ✓ '+new Date().toLocaleTimeString())
+ }catch(e){cloudStatus('Cloud backup failed: '+e.message,true)}
+}
+$('cloudToggle').onchange=async()=>{
+ localStorage.setItem(storageKey+'.cloud',String(cloudOn()))
+ $('cloudBox').hidden=!cloudOn()
+ if(cloudOn()){const raw=localStorage.getItem(storageKey+'.fbconfig');if(raw)$('fbConfig').value=raw
+  try{await fbInit()}catch(e){cloudStatus(e.message,true)}}
+}
+$('cloudSave').onclick=async()=>{
+ try{const cfg=JSON.parse($('fbConfig').value.trim().replace(/^const firebaseConfig\s*=\s*/,'').replace(/;$/,''))
+  check(cfg.apiKey&&cfg.projectId,'That does not look like a Firebase config.')
+  localStorage.setItem(storageKey+'.fbconfig',JSON.stringify(cfg));fb=null
+  cloudStatus('Config saved for project '+cfg.projectId+'. Now sign in.')
+ }catch(e){cloudStatus('Invalid config: '+e.message,true)}
+}
+$('cloudSignIn').onclick=async()=>{try{const{auth,authM}=await fbInit()
+ await authM.signInWithPopup(auth,new authM.GoogleAuthProvider())}catch(e){cloudStatus('Sign-in failed: '+e.message,true)}}
+$('cloudSignOut').onclick=async()=>{if(fb)await fb.authM.signOut(fb.auth)}
+const _storeProfile=storeProfile
+storeProfile=function(obj){_storeProfile(obj);cloudPush()}
+try{if(localStorage.getItem(storageKey+'.cloud')==='true'){$('cloudToggle').checked=true;$('cloudToggle').onchange()}}catch(e){}
+
 try{
  $('auto').checked=localStorage.getItem(storageKey+'.auto')!=='false'
  const raw=localStorage.getItem(storageKey);if(raw)profile=validate(JSON.parse(raw))
