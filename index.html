@@ -489,6 +489,7 @@ async function fbInit(){
   import('https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js')])
  const app=appM.initializeApp(cfg,'mx-'+cfg.projectId)
  fb={cfg,auth:authM.getAuth(app),db:fsM.getFirestore(app),authM,fsM}
+ fb.authM.getRedirectResult(fb.auth).catch(e=>cloudStatus('Sign-in failed: '+e.code+' '+e.message,true))
  fb.authM.onAuthStateChanged(fb.auth,u=>{fbUser=u;$('cloudSignIn').hidden=!!u;$('cloudSignOut').hidden=!u;
   cloudStatus(u?('Signed in as '+(u.email||u.uid)+' · project '+cfg.projectId):'Not signed in.')
   if(u&&cloudOn())cloudPull()})
@@ -525,7 +526,9 @@ $('cloudSave').onclick=async()=>{
  }catch(e){cloudStatus('Invalid config: '+e.message,true)}
 }
 $('cloudSignIn').onclick=async()=>{try{const{auth,authM}=await fbInit()
- await authM.signInWithPopup(auth,new authM.GoogleAuthProvider())}catch(e){cloudStatus('Sign-in failed: '+e.message,true)}}
+ try{await authM.signInWithPopup(auth,new authM.GoogleAuthProvider())}
+  catch(e){if(/internal-error|popup/.test(e.code||'')){cloudStatus('Popup blocked — redirecting to Google sign-in…');await authM.signInWithRedirect(auth,new authM.GoogleAuthProvider())}
+   else throw e}}catch(e){cloudStatus('Sign-in failed: '+(e.code||'')+' '+e.message,true)}}
 $('cloudSignOut').onclick=async()=>{if(fb)await fb.authM.signOut(fb.auth)}
 const _storeProfile=storeProfile
 storeProfile=function(obj){_storeProfile(obj);cloudPush()}
