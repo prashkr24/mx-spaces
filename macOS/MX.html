@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>MX Master 3S · Mouse studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#192f2c;font:15px/1.5 system-ui,sans-serif;accent-color:#087965}main{max-width:990px;margin:auto;padding:32px 22px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:22px}b,summary{font-weight:620}small,.k{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(32px,5vw,52px);line-height:1.12;letter-spacing:-.05em;margin:10px 0 18px}h2{font-size:19px;letter-spacing:-.025em;margin:0 0 15px}p{font-size:14px;color:#536962;margin:6px 0 14px}button,select,.file{font:600 14px system-ui;color:inherit;border:1px solid #cdd9d4;border-radius:10px;background:white;padding:11px 15px;cursor:pointer}button:hover:enabled,.file:hover{border-color:#087965}button:disabled,fieldset:disabled{opacity:.52;cursor:default}.primary{background:#096c59;color:white;border-color:transparent}.hero{position:relative;overflow:hidden;padding:28px;background:#123d38;color:white;border-radius:22px;isolation:isolate}.hero button{background:#c4f690;color:#163e31;border:0}.hero .secondary{background:#29544f;color:white}svg{position:absolute;right:8%;top:-8%;height:120%;z-index:-1}.hero small{color:#c4f690}.hero nav,nav{justify-content:flex-start;gap:8px}#status{padding:14px 4px;overflow-wrap:anywhere}.error{color:#a43817}section,details{background:white;border:1px solid #dee6df;border-radius:18px;padding:23px;min-width:0}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.stack{display:grid;gap:16px;align-content:start}fieldset{padding:0;margin:0;border:0;min-width:0}input[type=range]{width:100%;margin:18px 0 4px}output{font-weight:650;color:#087965;font-variant-numeric:tabular-nums}.switch{appearance:none;width:42px;height:24px;border-radius:15px;background:#ced7d2;cursor:pointer;margin:0}.switch:before{content:'';display:block;width:18px;height:18px;border-radius:50%;background:white;margin:3px}.switch:checked{background:#087965}.switch:checked:before{transform:translateX(18px)}hr{border:0;border-top:1px solid #e7ece8;margin:18px 0}select{width:100%;margin-bottom:12px}summary{cursor:pointer}details{margin-top:16px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:290px;overflow:auto}#profile{background:#e6f0e3}#profile nav button{flex:auto}#saved{overflow-wrap:anywhere}a{color:#096c59}input:disabled{cursor:default}label{cursor:pointer}#battery{font-variant-numeric:tabular-nums}
+@media(max-width:710px){.grid{grid-template-columns:1fr}svg{opacity:.25;right:0}main{padding:18px 12px}.hero,section{padding:19px}}
+.perSetting{margin:6px 0 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.perSetting button{padding:8px 12px;font-size:13px}.perSetting span{font-size:13px;color:#096c59}.perSetting .error{color:#a43817}select{margin-bottom:4px}
+</style>
+<main>
+<header><b>◉ &nbsp; Mouse studio</b><small>WebHID &nbsp; / &nbsp; Local only</small></header>
+<div class="hero">
+<svg viewBox="0 0 280 270" fill="none" stroke="#a9d7c8" stroke-width="1.6" aria-hidden="true">
+<g transform="rotate(22 141 135)">
+<path fill="#26534c" d="M90 76Q92 22 152 18Q221 12 226 91L232 153Q238 240 157 249Q96 247 48 210Q32 198 53 161L80 117Z"/>
+<path fill="#17453f" d="M96 65Q105 22 152 18Q222 12 226 91L230 151C217 94 140 133 117 181Q100 220 55 212Q91 193 81 148Z"/>
+<path d="M159 18V52M158 112V130M93 92L141 103M176 103L224 89M84 153Q93 172 113 176M82 162L108 184M79 172L102 190M76 181L95 196M73 190L86 201"/>
+<rect x="145" y="47" width="27" height="50" rx="13" fill="#c4f690"/><path stroke="#326b56" stroke-width="20" stroke-dasharray="1 4" d="M158 54V90"/>
+<rect x="149" y="104" width="18" height="10" rx="5"/><rect x="93" y="104" width="35" height="14" rx="7" fill="#c4f690"/><path d="M92 126H119L104 138H90Z"/>
+</g></svg>
+<small id="link">Disconnected</small><h1>MX Master 3S</h1>
+<nav><button id="connect">Connect mouse</button><button class="secondary" id="refresh" disabled>Read again</button><span id="battery"></span></nav>
+</div>
+<div id="status" role="status">Close other mouse utilities, then choose your paired mouse in Chrome or Edge.</div>
+<div class="grid"><div class="stack">
+<section><fieldset id="dpi" disabled><div class="row"><b>Pointer sensitivity</b><output id="value">— DPI</output></div>
+<input aria-label="Pointer DPI" id="speed" type="range" min="0" max="156" value="16">
+<div class="row"><small id="low">200</small><small id="high">8000</small></div><p>Release the slider to apply DPI immediately. Save it here to restore it on reconnect.</p>
+<nav><button id="dpiSave" class="primary">Save &amp; apply DPI</button><button id="dpiRead">Check mouse DPI</button></nav><div class="perSetting"><span id="dpiResult" role="status"></span></div></fieldset><p role="status" id="dpiInfo">The device supplies the available steps.</p></section>
+<section><h2>Side buttons</h2>
+<p>Choose what each physical button sends. Only native mouse actions are available.</p>
+<fieldset id="back" disabled><label for="backAction">Rear button · Back</label><select id="backAction"></select><div class="perSetting"><button id="backSave">Save &amp; apply rear button</button><span id="backResult" role="status"></span></div></fieldset><p id="backInfo" hidden></p>
+<fieldset id="forward" disabled><label for="forwardAction">Front button · Forward</label><select id="forwardAction"></select><div class="perSetting"><button id="forwardSave">Save &amp; apply front button</button><span id="forwardResult" role="status"></span></div></fieldset><p id="forwardInfo" hidden></p>
+<fieldset id="rest" disabled><label for="restAction">Thumb rest · Gesture button</label><select id="restAction"></select><div class="perSetting"><button id="restSave">Save &amp; apply thumb rest</button><span id="restResult" role="status"></span></div></fieldset><p id="restInfo" hidden></p>
+<nav><button id="defaults" disabled>Reset buttons</button><button id="swap" disabled>Swap Back and Forward</button></nav>
+<p>After a swap or reset, save each button or use Save &amp; apply all. The gesture action depends on host support. Keyboard shortcuts and custom gestures require a native app.</p>
+<hr><h2>Side scroll · thumb wheel</h2><fieldset disabled id="thumb"><label class="row">Reverse horizontal scroll<input type="checkbox" class="switch" id="horizontal"></label><div class="perSetting"><button id="thumbSave">Save &amp; apply side scroll</button><span id="thumbResult" role="status"></span></div></fieldset><p id="thumbInfo">Horizontal scroll</p>
+<p>The mouse controls direction. Changing speed or assigning volume, zoom or tab switching requires host software.</p></section>
+<section><h2>Main wheel</h2><fieldset id="shift" disabled>
+<select id="mode" aria-label="Wheel mode"><option value="auto">SmartShift · automatic</option><option value="fixed">Always ratcheted</option><option value="free">Free-spin</option></select>
+<div class="row"><label for="threshold">Release threshold</label><output id="level">—</output></div>
+<input type="range" min="1" max="49" id="threshold" value="10">
+<div class="row"><small>Easier</small><small>Firmer</small></div><div class="perSetting"><button id="shiftSave">Save &amp; apply wheel mode &amp; threshold</button><span id="shiftResult" role="status"></span></div></fieldset><p id="shiftInfo">A lower threshold switches to free-spin sooner.</p><hr>
+<fieldset disabled id="wheel"><label class="row">Reverse vertical scroll<input type="checkbox" class="switch" id="vertical"></label><div class="perSetting"><button id="wheelSave">Save &amp; apply vertical scroll</button><span id="wheelResult" role="status"></span></div></fieldset><p id="wheelInfo">Relative to the mouse’s native direction.</p></section>
+</div><div class="stack">
+<section id="profile"><h2>My configuration</h2><p id="saved"></p>
+<nav><button id="save" class="primary" disabled>Save &amp; apply all</button><button id="apply" disabled>Apply saved profile</button></nav><hr>
+<label class="row">Restore on connection<input class="switch" type="checkbox" id="auto" checked></label>
+<p>Applies this profile to a verified MX Master 3S on page load or a WebHID connection. Turn off to measure resets.</p>
+<nav><button id="export" disabled>Export</button><button id="import">Import</button><input hidden type="file" id="file" accept=".json"></nav>
+<p>One profile per browser and origin. Import replaces the saved profile. Use Apply to send it now.</p>
+</section>
+<section><h2>What stays active?</h2>
+<b>On the mouse</b><p>DPI, wheel mode and directions can continue after tab close. Sleep, Easy-Switch or power loss may reset them. Fixed modes can also change via the physical button.</p>
+<b>With this page open</b><p>Reconnect handling and readback. A silent wake or Bolt slot change may produce no browser event. Wake the mouse and use Apply.</p>
+<b>Outside this page</b><p>No global shortcuts, gesture automation, app profiles, Flow or OS acceleration changes. Side buttons can send other native mouse actions without diverting clicks to this page.</p></section>
+</div></div>
+<details><summary>Device features &amp; activity</summary><pre id="features">Awaiting device</pre><pre id="log"></pre></details>
+<details><summary>Test which settings survive</summary><p>Turn off Restore on connection. Set distinctive values, save and confirm verification. Export your profile as a backup. Close this tab, reopen it and connect if prompted. Read again shows the hardware values. Compare them with My configuration.</p><p>Repeat separately for deep sleep, Easy-Switch away and back, and power off/on. Apply your profile before each test. Keep other mouse utilities closed on both hosts. To test the second computer itself, disable restore there before connecting and read its values before importing anything.</p></details>
+<details><summary>Connection help</summary><p>Pair in Windows or macOS first. Stop MX Spaces before editing button assignments. Use desktop Chrome or Edge. If local file access fails, use a trusted HTTPS origin or localhost. Allow the HID picker if permitted by your workplace. If the vendor collection is hidden or blocked, this page cannot control the mouse. For Bolt, select the receiver and wake the mouse. The first responding MX Master 3S slot is used. Pair only one 3S per receiver for automatic restore.</p><p>Read again discards pending edits and reads hardware without applying. Save & apply DPI stores only the sensor setting. Save &amp; apply all stores all available settings before sending them. A failed verification can mean a partial write. Read again to check.</p></details>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), hex=(v,n=2)=>v.toString(16).padStart(n,'0').toUpperCase()
+function log(s){$('log').textContent=(new Date().toLocaleTimeString()+'  '+s+'\n'+$('log').textContent).slice(0,9000)}
+function status(s,error=false){$('status').textContent=s;$('status').className=error?'error':'';log(s)}
+function check(ok,msg){if(!ok)throw Error(msg)}
+const word=(a,i=0)=>a[i]*256+a[i+1], model=/\bMX\s*Master\s*3S\b/i
+const bolt=d=>d.productId===0xc548||/bolt/i.test(d.productName)
+const candidate=d=>d.vendorId===0x046d&&(bolt(d)||d.productId===0xb034||model.test(d.productName))
+function reports(d){
+ const ids=new Set()
+ function walk(c){for(const r of c.outputReports||[])ids.add(r.reportId);(c.children||[]).forEach(walk)}
+ d.collections.forEach(walk);return ids
+}
+class Link{
+ constructor(d){
+  this.d=d;this.slot=255;this.sw=1+Math.floor(Math.random()*15)
+  this.receive=e=>this.pending?.receive(e)
+  d.addEventListener('inputreport',this.receive)
+ }
+ async close(){this.dead=true;this.pending?.finish(Error('Mouse disconnected'));this.d.removeEventListener('inputreport',this.receive);if(this.d.opened)await this.d.close().catch(()=>{})}
+ request(index,fn,args=[],ms=1550){
+  check(!this.dead&&!this.pending,'Connection busy or closed')
+  const tag=fn*16+this.sw,slot=this.slot
+  this.sw=this.sw%15+1
+  const id=reports(this.d).has(17)?17:16
+  const body=new Uint8Array(id===17?19:6)
+  body.set([slot,index,tag,...args])
+  return new Promise((resolve,reject)=>{
+   const finish=(err,result)=>{if(this.pending?.finish!==finish)return;clearTimeout(timer);this.pending=null;err?reject(err):resolve(result)}
+   const timer=setTimeout(()=>finish(Error('Timeout at index '+hex(index)+' / function '+fn+'. Wake the mouse and retry.')),ms)
+   this.pending={finish,receive:({reportId,data})=>{
+    if(![16,17].includes(reportId)||data.byteLength<6)return
+    const b=new Uint8Array(data.buffer,data.byteOffset,data.byteLength)
+    if(b[0]!==slot&&!(slot===255&&b[0]===0))return
+    if((b[1]===255||b[1]===143)&&b[2]===index&&b[3]===tag)
+     return finish(Error('HID++ error 0x'+hex(b[4])+' at index '+hex(index)+' / function '+fn))
+    if(b[1]===index&&b[2]===tag)finish(null,b.slice(3))
+   }}
+   Promise.resolve().then(()=>this.d.sendReport(id,body)).catch(finish)
+  })
+ }
+ async root(id,ms){return (await this.request(0,0,[id>>8,id&255],ms))[0]}
+ async identify(){
+  for(const slot of bolt(this.d)?[1,2,3,4,5,6]:[255]){
+   this.slot=slot
+   try{
+    const nameIndex=await this.root(5,bolt(this.d)?800:2200)
+    check(nameIndex,'No HID++ device name feature')
+    const size=(await this.request(nameIndex,0))[0];check(size>0&&size<=80,'Invalid name length')
+    let bytes=[]
+    while(bytes.length<size)bytes.push(...await this.request(nameIndex,1,[bytes.length]))
+    const name=new TextDecoder().decode(new Uint8Array(bytes.slice(0,size)))
+    check(model.test(name),'Unexpected model '+name)
+    log(name+' · address '+hex(slot));return
+   }catch(e){if(this.dead||!bolt(this.d))throw e;log('Slot '+slot+' · '+e.message)}
+  }
+  throw Error('No awake MX Master 3S found on this receiver.')
+ }
+ async discover(){
+  this.map=new Map([[0,0]])
+  const set=await this.root(1)
+  if(set){
+   this.map.set(1,set)
+   const count=(await this.request(set,0))[0]
+   check(count<255,'Invalid feature count')
+   for(let i=1;i<=count;i++){
+    try{const id=word(await this.request(set,1,[i]));if(id)this.map.set(id,i)}
+    catch(e){if(this.dead)throw e;log(e.message);break}
+   }
+  }
+  for(const id of [0x1004,0x1000,0x2201,0x2110,0x2111,0x2121,0x2150,0x1b04,0x1c00]){
+   if(!this.map.has(id)){const idx=await this.root(id);if(idx)this.map.set(id,idx)}
+  }
+ }
+ call(id,fn,...a){check(this.map.has(id),'Unsupported feature 0x'+hex(id,4));return this.request(this.map.get(id),fn,a)}
+ async steps(){
+  const a=[]
+  for(let page=0;page<16;page++){
+   const r=await this.call(0x2201,1,0,0,page)
+   check(r.length>=5,'Long DPI response required')
+   for(let i=1;i+1<r.length;i+=2){const v=word(r,i);if(!v)break;a.push(v)}
+   if(word(r,r.length-2)===0)break
+  }
+  const list=[]
+  for(let i=0;i<a.length;i++){
+   if(a[i]>=0xe000){
+    const step=a[i]&8191,end=a[++i]
+    check(step&&list.length&&end>list.at(-1)&&end<=16000,'Invalid DPI range')
+    for(let v=list.at(-1)+step;v<=end;v+=step)list.push(v)
+   }else list.push(a[i])
+  }
+  const valid=[...new Set(list)].filter(n=>n>=200&&n<=8000).sort((a,b)=>a-b)
+  check(valid.length,'No compatible DPI steps');return valid
+ }
+ async controls(){
+  const count=(await this.call(0x1b04,0))[0]
+  check(count>0&&count<=64,'Invalid control count')
+  this.cids=new Map()
+  for(let i=0;i<count;i++){
+   const a=await this.call(0x1b04,1,i)
+   check(a.length>=8,'Incomplete control data')
+   this.cids.set(word(a),{flags:a[4],group:a[6],mask:a[7]})
+  }
+  log('Controls '+[...this.cids.keys()].map(id=>hex(id,4)).join(' '))
+ }
+ choices(k){
+  const id=buttons[k],src=this.cids?.get(id)
+  check(src&&(src.flags&16),'Button reassignment unavailable')
+  return [...actions.keys()].filter(target=>{
+   const group=this.cids.get(target)?.group
+   return target===id||(group>=1&&group<=8&&(src.mask&(1<<(group-1))))
+  })
+ }
+ async read(k){
+  if(k in buttons){
+   const id=buttons[k],a=await this.call(0x1b04,2,id>>8,id&255)
+   check(a.length>=5&&word(a)===id,'Invalid button reply')
+   check(!(a[2]&0x55),'Button diverted by host software. Quit the other utility and reconnect.')
+   return word(a,3)||id
+  }
+  if(k==='dpi'){const a=await this.call(0x2201,2,0);return word(a,1)||word(a,3)}
+  if(k==='shift'){
+   const a=await this.call(this.smart,this.smart===0x2111?1:0)
+   check([1,2].includes(a[0]),'Unknown wheel mode')
+   return {mode:a[0]===1?'free':a[1]===255?'fixed':'auto',threshold:a[1]}
+  }
+  if(k==='wheel'){const a=await this.call(0x2121,1);this.flags=a[0];return !!(a[0]&4)}
+  const a=await this.call(0x2150,1);this.thumbFlags=a;return !!(a[1]&1)
+ }
+ async write(k,v){
+  if(k in buttons){
+   const id=buttons[k]
+   check(this.choices(k).includes(v),'Unsupported button action')
+   if(await this.read(k)===v)return
+   // Zero validity flags leave diversion and raw movement reporting untouched.
+   await this.call(0x1b04,3,id>>8,id&255,0,v>>8,v&255)
+  }
+  if(k==='dpi'){check(this.list.includes(v),'DPI unavailable');await this.call(0x2201,3,0,v>>8,v&255)}
+  if(k==='shift')await this.call(this.smart,this.smart===0x2111?2:1,v.mode==='free'?1:2,v.mode==='fixed'?255:v.mode==='free'?0:v.threshold)
+  if(k==='wheel'){await this.read(k);await this.call(0x2121,2,(this.flags&~4)|(v?4:0))}
+  if(k==='thumb'){await this.read(k);await this.call(0x2150,2,this.thumbFlags[0],(this.thumbFlags[1]&~1)|Number(v))}
+  const got=await this.read(k)
+  check(k==='shift'?got.mode===v.mode&&(v.mode!=='auto'||got.threshold===v.threshold):got===v,'Readback differs from requested value')
+ }
+}
+</script>
+<script>
+const buttons={back:0x53,forward:0x56,rest:0xc3}
+const actions=new Map([[0x53,'Back'],[0x56,'Forward'],[0x52,'Middle click'],[0xc4,'Toggle wheel mode'],[0xc3,'Gesture button'],[0x50,'Left click'],[0x51,'Right click']])
+const keys=['dpi','shift','wheel','thumb',...Object.keys(buttons)], storageKey='mx3s.v1'
+let link=null,busy=false,profile=null,available=new Set(),again=false
+function validate(o){
+ check(o&&typeof o==='object'&&keys.some(k=>k in o),'Empty configuration')
+ const out={}
+ for(const k of keys)if(k in o){
+  const v=o[k]
+  check(k in buttons?actions.has(v):k==='dpi'?Number.isInteger(v)&&v>=200&&v<=8000:k==='shift'?v&&['auto','free','fixed'].includes(v.mode)&&Number.isInteger(v.threshold)&&v.threshold>=1&&v.threshold<=254:typeof v==='boolean','Invalid '+k)
+  out[k]=k==='shift'?{mode:v.mode,threshold:v.threshold}:v
+ }
+ return out
+}
+function draw(){
+ const saved=profile||{}
+ $('saved').textContent=keys.filter(k=>k in saved).map(k=>k in buttons?({back:'Rear',forward:'Front',rest:'Rest'})[k]+' → '+actions.get(saved[k]):k==='dpi'?saved.dpi+' DPI':k==='shift'?({auto:'SmartShift '+saved.shift.threshold,free:'Free-spin',fixed:'Ratcheted'})[saved.shift.mode]:(k==='wheel'?'Vertical':'Thumb')+(saved[k]?' reversed':' normal')).join(' · ')||'No saved profile. Connect and adjust the controls, then save.'
+ for(const k of keys)$(k).disabled=busy||!available.has(k)
+ $('defaults').disabled=busy||!Object.keys(buttons).some(k=>available.has(k))
+ $('swap').disabled=busy||!['back','forward'].every(k=>available.has(k)&&link.choices(k).includes(k==='back'?buttons.forward:buttons.back))
+ $('connect').disabled=busy||!navigator.hid||!isSecureContext
+ $('refresh').disabled=busy||!link
+ $('apply').disabled=busy||!profile||!navigator.hid||!isSecureContext
+ $('save').disabled=busy||!available.size
+ $('export').disabled=!profile
+ $('import').disabled=busy
+ $('auto').disabled=busy
+ $('connect').textContent=link?'Change device':'Connect mouse'
+ $('threshold').disabled=$('mode').value!=='auto'
+ $('level').textContent=$('threshold').disabled?'Off':$('threshold').value
+ if(available.has('dpi'))$('speed').setAttribute('aria-valuetext',link.list[$('speed').value]+' DPI')
+ $('value').textContent=available.has('dpi')?link.list[$('speed').value]+' DPI':'— DPI'
+}
+function reset(){
+ for(const k of keys)result(k)
+ available.clear();$('battery').textContent='';$('link').textContent='Disconnected';$('features').textContent='Awaiting device'
+ for(const k of Object.keys(buttons)){$(k+'Action').replaceChildren();$(k+'Info').hidden=true}
+ for(const k of keys)$(k+'Info').textContent='Awaiting device'
+}
+async function run(task){
+ if(busy)return
+ busy=true;draw()
+ try{await task()}catch(e){status(e.message||String(e),true)}
+ finally{busy=false;draw();if(again){again=false;restore()}}
+}
+function showDpi(l,v){
+ check(l===link&&!l.dead,'Mouse disconnected')
+ check(l.list.includes(v),'Mouse returned an unexpected DPI')
+ l.actualDpi=v
+ $('speed').value=l.list.indexOf(v)
+ result('dpi')
+ $('dpiInfo').textContent='Mouse reports '+v+' DPI · '+l.list.length+' supported positions'
+ log('Sensor readback '+v+' DPI')
+}
+$('speed').oninput=()=>{
+ draw()
+ $('dpiInfo').textContent='Selected '+link.list[$('speed').value]+' DPI · last mouse reading '+(link.actualDpi||'unknown')
+}
+function updateDpi(write){
+ return run(async()=>{
+  const l=link
+  check(l&&available.has('dpi'),'Read the mouse first.')
+  const v=l.list[$('speed').value]
+  $('dpiInfo').textContent=write?'Applying '+v+' DPI…':'Reading sensor…'
+  try{
+   if(write)await l.write('dpi',v)
+   const got=await l.read('dpi')
+   showDpi(l,got)
+   if(write)check(got===v,'Requested '+v+' DPI but the mouse reports '+got+'.')
+   const saved=profile?.dpi===got
+   status('Mouse reports '+got+' DPI. '+(saved?'Matches your saved DPI.':'Use Save & apply DPI to remember this value.')+' Other settings unchanged.')
+  }catch(e){
+   if(l===link){
+    try{showDpi(l,await l.read('dpi'))}catch{$('dpiInfo').textContent='DPI unconfirmed. Wake the mouse and check again.';l.actualDpi=null}
+   }
+   throw e
+  }
+ })
+}
+$('speed').onchange=()=>updateDpi(true)
+$('dpiRead').onclick=()=>updateDpi(false)
+function selection(k){
+ if(k in buttons)return Number($(k+'Action').value)
+ if(k==='dpi')return link.list[$('speed').value]
+ if(k==='shift')return {mode:$('mode').value,threshold:Number($('threshold').value)}
+ return $(k==='wheel'?'vertical':'horizontal').checked
+}
+function result(k,msg='',error=false){
+ $(k+'Result').className=error?'error':''
+ $(k+'Result').textContent=msg
+}
+const titles={dpi:'DPI',shift:'Wheel mode and threshold',wheel:'Vertical scroll',thumb:'Side scroll',back:'Rear button',forward:'Front button',rest:'Thumb rest'}
+for(const k of keys){
+ $(k).addEventListener('input',()=>result(k,'Edited'))
+ $(k+'Save').onclick=()=>run(async()=>{
+  const l=link
+  check(l&&available.has(k),'Read the mouse first.')
+  const v=selection(k)
+  result(k,'Verifying…')
+  try{
+   validate({[k]:v})
+   await l.write(k,v)
+   check(l===link&&!l.dead,'Mouse disconnected')
+   if(k==='dpi')showDpi(l,v)
+   const raw=localStorage.getItem(storageKey)
+   const previous=raw?validate(JSON.parse(raw)):{}
+   storeProfile({...previous,[k]:v})
+   result(k,'Saved and verified ✓')
+   status(titles[k]+' saved and verified. Other settings unchanged.')
+  }catch(e){
+   result(k,'Not saved · '+e.message,true)
+   if(k==='dpi'&&l===link){
+    try{showDpi(l,await l.read(k))}catch{$('dpiInfo').textContent='DPI unconfirmed. Check again.'}
+   }
+   throw e
+  }
+ })
+}
+async function readAll(l){
+ for(const k of keys)result(k)
+ available.clear()
+ const issues=[]
+ l.cids=null
+ if(l.map.has(0x1b04))try{await l.controls()}catch(e){l.cids=null;log(e.message)}
+ l.smart=l.map.has(0x2111)?0x2111:0x2110
+ try{
+  const r=l.map.has(0x1004)?await l.call(0x1004,1):await l.call(0x1000,0)
+  $('battery').textContent=r[0]>0&&r[0]<=100?'Battery '+r[0]+'%':'Battery level unknown'
+ }catch(e){$('battery').textContent='Battery unavailable';log(e.message)}
+ for(const k of keys){
+  if(l.dead)throw Error('Disconnected')
+  try{
+   if(k in buttons){
+    $(k+'Info').hidden=true
+    $(k+'Action').replaceChildren()
+    check(l.cids,'Button data unavailable')
+   }
+   if(k==='dpi')l.list=await l.steps()
+   const v=await l.read(k)
+   if(k in buttons){
+    const options=l.choices(k)
+    check(options.includes(v),'Unknown assignment 0x'+hex(v,4))
+    for(const id of options)$(k+'Action').add(new Option(actions.get(id)+(id===buttons[k]?' (default)':''),String(id)))
+    $(k+'Action').value=String(v)
+   }else if(k==='dpi'){
+    check(l.list.includes(v),'Current DPI outside reported list')
+    $('speed').max=l.list.length-1;$('speed').value=l.list.indexOf(v)
+    $('low').textContent=l.list[0];$('high').textContent=l.list.at(-1)
+    showDpi(l,v)
+   }else if(k==='shift'){
+    $('mode').value=v.mode
+    check(v.mode!=='auto'||v.threshold>=1,'Unrecognized automatic threshold')
+    $('threshold').max=v.mode==='auto'?Math.max(49,v.threshold):49
+    $('threshold').value=v.mode==='auto'?v.threshold:10
+    $('shiftInfo').textContent='Lower values release sooner. Fixed modes disable SmartShift.'
+   }else if(k==='wheel'){
+    $('vertical').checked=v
+    const caps=await l.call(0x2121,0)
+    check(caps[1]&8,'Inversion unavailable')
+    $('wheelInfo').textContent=(l.flags&2?'High':'Standard')+' resolution · '+(l.flags&1?'HID++ diverted':'native scrolling')
+   }else{
+    $('horizontal').checked=v
+    $('thumbInfo').textContent=l.thumbFlags[0]&1?'HID++ diverted · host software needed':'Native horizontal scrolling'
+   }
+   available.add(k)
+  }catch(e){$(k+'Info').hidden=false;$(k+'Info').textContent=e.message;issues.push(k);log(k+' · '+e.message)}
+ }
+ check(link===l&&!l.dead,'Mouse disconnected')
+ return issues.length?' Unavailable: '+issues.join(', ')+'.':''
+}
+async function connect(d,auto=false){
+ check(candidate(d),'Choose an MX Master 3S or Logi Bolt receiver.')
+ check(reports(d).has(17)||reports(d).has(16),'Chrome exposes no writable HID++ report. Check device access and the selected interface.')
+ if(link)await link.close()
+ reset();link=null;$('link').textContent='Connecting…';status('Checking the HID++ device name…')
+ if(!d.opened)try{await d.open()}catch(e){reset();throw Error('Chrome could not open HID++. Close competing utilities and check system or workplace device permissions. '+e.message)}
+ const l=link=new Link(d)
+ try{
+  await l.identify();$('link').textContent=bolt(d)?'Bolt · reading':'Bluetooth · reading';status('Reading features and settings…');await l.discover()
+  $('link').textContent=bolt(d)?'Bolt · slot '+l.slot:'Bluetooth · connected'
+  $('features').textContent='Index  Feature\n'+[...l.map].sort((a,b)=>a[1]-b[1]).map(([id,i])=>hex(i)+'     0x'+hex(id,4)+'  '+({0:'Root',1:'Feature set',5:'Device name',4096:'Battery',4100:'Unified battery',6916:'Controls V4',7168:'Persistent remaps',8464:'SmartShift',8465:'SmartShift enhanced',8481:'High-resolution wheel',8528:'Thumb wheel',8705:'Adjustable DPI'})[id]).join('\n').replaceAll('undefined','')
+  const missing=await readAll(l)
+  if(auto&&profile&&$('auto').checked)await applyConfig(profile)
+  else status('Read from mouse. DPI applies on release. Save each setting separately or use Save & apply all.'+missing,!!missing)
+ }catch(e){await l.close();link=null;reset();throw e}
+}
+async function applyConfig(config){
+ const l=link;check(l,'Connect your mouse first.')
+ status('Applying and checking each setting…')
+ const failures=[]
+ for(const k of keys)if(k in config){
+  check(!l.dead,'Disconnected during apply. Read again after reconnecting.')
+  try{check(available.has(k),'unavailable');await l.write(k,config[k]);log(k+' verified')}
+  catch(e){failures.push(k+' · '+e.message)}
+ }
+ const missing=await readAll(l)
+ status(failures.length?'Partial or failed apply. '+failures.join(' / '):'Configuration applied and verified.'+missing,!!failures.length||!!missing)
+}
+function storeProfile(obj){
+ const validated=validate(obj)
+ localStorage.setItem(storageKey,JSON.stringify(validated));profile=validated;draw()
+}
+async function choose(){
+ const devices=await navigator.hid.requestDevice({filters:[{vendorId:0x046d}]})
+ check(devices.length,'Selection cancelled. If the list is empty, check Connection help.')
+ return devices.find(d=>candidate(d)&&reports(d).has(17))||devices.find(candidate)||devices[0]
+}
+async function known(){
+ const ds=(await navigator.hid.getDevices()).filter(d=>candidate(d)&&(reports(d).has(17)||reports(d).has(16)))
+ return ds.length===1?ds[0]:null
+}
+function restore(device){
+ if(busy){again=true;return}
+ run(async()=>{
+  const d=device||await known()
+  if(d&&(!link||link.d===d))await connect(d,true)
+  else if(!link&&profile)status('Wake the mouse and connect it to use your saved configuration.')
+ })
+}
+$('connect').onclick=()=>run(async()=>connect(await choose(),true))
+$('refresh').onclick=()=>run(async()=>connect(link.d,false))
+$('apply').onclick=()=>run(async()=>{
+ if(!link){const d=await known();check(d,'Connect your mouse first.');await connect(d,false)}
+ else if(bolt(link.d)||available.size===0)await connect(link.d,false)
+ await applyConfig(profile)
+})
+$('save').onclick=()=>run(async()=>{
+ const config={...profile}
+ for(const k of available)config[k]=selection(k)
+ storeProfile(config);await applyConfig(config)
+})
+$('auto').onchange=()=>{try{localStorage.setItem(storageKey+'.auto',String($('auto').checked))}catch(e){status('Unable to save restore preference.',true)}}
+$('export').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(profile,null,2)],{type:'application/json'}))
+ a.download='mx-master-3s.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('import').onclick=()=>$('file').click()
+$('file').onchange=()=>run(async()=>{
+ const f=$('file').files[0];$('file').value='';if(!f)return
+ check(f.size<4096,'Profile too large');storeProfile(JSON.parse(await f.text()));status('Imported locally. Apply to send to the mouse.')
+})
+$('defaults').onclick=()=>{
+ for(const k in buttons)if(available.has(k)){$(k+'Action').value=String(buttons[k]);result(k,'Edited')}
+ status('Default button assignments selected. Save each button or use Save & apply all.')
+}
+$('swap').onclick=()=>{
+ result('back','Edited');result('forward','Edited');$('backAction').value=String(buttons.forward);$('forwardAction').value=String(buttons.back)
+ status('Back and Forward swapped in the preview. Save each button or use Save & apply all.')
+}
+for(const id of ['backAction','forwardAction','restAction','mode','threshold','vertical','horizontal'])$(id).oninput=()=>{draw();$('status').textContent='Unsaved changes · use the setting’s own button or Save & apply all.';$('status').className=''}
+try{
+ $('auto').checked=localStorage.getItem(storageKey+'.auto')!=='false'
+ const raw=localStorage.getItem(storageKey);if(raw)profile=validate(JSON.parse(raw))
+}catch(e){status('Profile storage unavailable or invalid. Check site data permissions.',true)}
+draw()
+if(navigator.hid&&isSecureContext){
+ navigator.hid.addEventListener('disconnect',({device})=>{
+  if(link?.d===device){link.close();link=null;reset();draw();status('Disconnected. Wake or reconnect the mouse.')}
+ })
+ navigator.hid.addEventListener('connect',({device})=>{if(candidate(device)&&(reports(device).has(17)||reports(device).has(16)))restore(device)})
+ restore()
+}else status('WebHID unavailable. Use desktop Chrome or Edge on a secure origin.',true)
+</script></html>
